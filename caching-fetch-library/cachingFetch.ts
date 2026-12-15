@@ -3,6 +3,11 @@
 // However, you must not change the surface API presented from this file,
 // and you should not need to change any other files in the project to complete the challenge
 
+import { useEffect, useState } from "react";
+
+const cache: Record<string, unknown> = {};
+const promiseCache: Record<string, Promise<void>> = {};
+
 type UseCachingFetch = (url: string) => {
   isLoading: boolean;
   data: unknown;
@@ -28,12 +33,54 @@ type UseCachingFetch = (url: string) => {
  *
  */
 export const useCachingFetch: UseCachingFetch = (url) => {
+  const [data, setData] = useState<unknown | null>(null);
+  const [isLoading, setIsLoading] = useState(!(url in cache));
+  const [error, setError] = useState<Error | null>(null);
+
+  const requestData = async () => {
+    // fetch data, if ok update the cache object. no React logic on purpose
+    const data = await fetch(url);
+    if (data.ok) {
+      cache[url] = await data.json();
+    } else {
+      throw Error(String(data.status));
+    }
+  };
+
+  useEffect(() => {
+    // access data already in cache if available
+    // check for key within the cache, as to include valid falsy values
+    if (url in cache) {
+      setData(cache[url]);
+      setIsLoading(false);
+      setError(null);
+      return;
+    }
+
+    // if a request is pending, let that one finish
+    // if there is no request cached for this URL, start the request,
+    // cache the promise, and update the cache when the value is resolved
+    const promise = promiseCache[url] || requestData();
+    promiseCache[url] = promise;
+    promise
+      .then(() => {
+        setData(cache[url]);
+        setIsLoading(false);
+        setError(null);
+        delete promiseCache[url];
+      })
+      .catch((error) => {
+        // requestData throws an error if fetch fails
+        setIsLoading(false);
+        setError(error);
+        delete promiseCache[url];
+      });
+  }, [url]);
+
   return {
-    data: null,
-    isLoading: false,
-    error: new Error(
-      'UseCachingFetch has not been implemented, please read the instructions in DevTask.md',
-    ),
+    data,
+    isLoading,
+    error,
   };
 };
 
@@ -53,7 +100,7 @@ export const useCachingFetch: UseCachingFetch = (url) => {
  */
 export const preloadCachingFetch = async (url: string): Promise<void> => {
   throw new Error(
-    'preloadCachingFetch has not been implemented, please read the instructions in DevTask.md',
+    "preloadCachingFetch has not been implemented, please read the instructions in DevTask.md",
   );
 };
 
@@ -73,7 +120,7 @@ export const preloadCachingFetch = async (url: string): Promise<void> => {
  * 4. This file passes a type-check.
  *
  */
-export const serializeCache = (): string => '';
+export const serializeCache = (): string => "";
 
 export const initializeCache = (serializedCache: string): void => {};
 
