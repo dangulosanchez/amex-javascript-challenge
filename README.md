@@ -21,3 +21,16 @@ Having started with a very basic project, I:
 - Created a .gitignore so that node_modules, dist, any potential .env is not in git
 - Established Prettier in the project so that code linting is standardized
 - Established nodemon for easier development (automatic building after dev changes)
+
+## Cache
+
+Two JavaScript objects serve as the base for the cache. They are both key,value pairs keyed by url.
+
+- _cache_ maps each URL to its resolved fetched JSON result. After the initial fetch, this data is immediately accessible in this object.
+- _promiseCache_ maps each URL to the promise being used for its fetch. This allows multiple components using the same cache to utilize the same network request.
+- Implemented _useCachingFetch_
+  - React hook that returns data, isLoading, and error.
+  - Checks the url key in the cache object, if the data is there, it retrieves it, if not, it sets a promise for the url (shared by all who access this cache), and when resolved, updates the cache object, and triggers state changes.
+- Implemented _preloadCachingFetch_
+  - If a URL has not been fecthed it, fetches the data, parses it, and adds to the cache
+  - I opted to log a failure instead of throwing it and halt execution
