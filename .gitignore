@@ -1,0 +1,8 @@
+.env
+dist/
+node_modules/
+
+git init -b main
+git add .
+git commit -m "Set up project"
+gh repo create amex-javascript-challenge --private --source=. --remote=origin --push
