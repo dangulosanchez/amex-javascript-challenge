@@ -99,9 +99,17 @@ export const useCachingFetch: UseCachingFetch = (url) => {
  *
  */
 export const preloadCachingFetch = async (url: string): Promise<void> => {
-  throw new Error(
-    "preloadCachingFetch has not been implemented, please read the instructions in DevTask.md",
-  );
+  // if the data is already in the cache, serve it
+  if (url in cache) {
+    return;
+  }
+  // otherwise, fetch the data, and add it to the cache
+  const response = await fetch(url);
+  if (response.ok) {
+    cache[url] = await response.json();
+  } else {
+    throw Error(String(response.status));
+  }
 };
 
 /**
