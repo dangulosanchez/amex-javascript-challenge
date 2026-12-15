@@ -7,6 +7,13 @@ The framework is complete. It contains:
 - a client runtime
 - an MSW mock server, to allow you to run this project without a network connection.
 
+## Usage
+
+```bash
+npm i
+npm start
+```
+
 ## Documentation
 
 Having started with a very basic project, I:
