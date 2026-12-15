@@ -16,10 +16,10 @@ npm start
 
 ## Documentation
 
-Having started with a very basic project, I:
+Having started with a very basic project, I had to do the following to bootstrap it:
 
 - Created a .gitignore so that node_modules, dist, any potential .env is not in git
-- Established Prettier in the project so that code linting is standardized
+- Established Prettier in the project so that code formatting is standardized
 - Established nodemon for easier development (automatic building after dev changes)
 
 ## Cache
@@ -32,5 +32,12 @@ Two JavaScript objects serve as the base for the cache. They are both key,value 
   - React hook that returns data, isLoading, and error.
   - Checks the url key in the cache object, if the data is there, it retrieves it, if not, it sets a promise for the url (shared by all who access this cache), and when resolved, updates the cache object, and triggers state changes.
 - Implemented _preloadCachingFetch_
-  - If a URL has not been fecthed it, fetches the data, parses it, and adds to the cache
+  - If a URL has not been fetched it, fetches the data, parses it, and adds to the cache
+- Implemented _serializeCache_
+  - Turns a cache into a JSON string to serve as a stable serialized key
+  - In the future, I may use a library which ensures object key alphabetical order
+- Implemented _initializeCache_
+  - From a serialized cache, I turned it into a JS object by parsing the JSON, then iterated through its key,value pairs to cache them into our cache.
   - I opted to log a failure instead of throwing it and halt execution
+- Implemented _wipeCache_
+  - Erases all cached values and promises

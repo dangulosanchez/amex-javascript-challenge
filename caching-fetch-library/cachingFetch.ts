@@ -128,8 +128,6 @@ export const preloadCachingFetch = async (url: string): Promise<void> => {
  * 4. This file passes a type-check.
  *
  */
-// TODO: use fast-json-stable-stringify or other libraries or a function
-// to guarantee that object keys are in a stable and predictable order.
 export const serializeCache = (): string => JSON.stringify(cache);
 
 export const initializeCache = (serializedCache: string): void => {
