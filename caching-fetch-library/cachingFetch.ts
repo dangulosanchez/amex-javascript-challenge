@@ -139,7 +139,7 @@ export const initializeCache = (serializedCache: string): void => {
       cache[key] = value;
     }
   } catch (e) {
-    throw Error("Could not initialize cache.");
+    console.log("Could not initialize cache.");
   }
 };
 
