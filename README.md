@@ -41,3 +41,11 @@ Two JavaScript objects serve as the base for the cache. They are both key,value 
   - I opted to log a failure instead of throwing it and halt execution
 - Implemented _wipeCache_
   - Erases all cached values and promises
+
+## Future Development
+
+With more time, I would implement the following list of improvements:
+
+- Unit testing for our cache functions, specifically to try edge cases, simultaneous requests, and retries, and two components making the same request.
+- Unit tests specifically for load testing, hundreds of requests at once.
+- Configure CORS to only allow expected origins
