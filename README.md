@@ -49,3 +49,9 @@ With more time, I would implement the following list of improvements:
 - Unit testing for our cache functions, specifically to try edge cases, simultaneous requests, and retries, and two components making the same request.
 - Unit tests specifically for load testing, hundreds of requests at once.
 - Configure CORS to only allow expected origins
+
+## Known Issues
+
+- Pending implementation of a cleanup func for the useEffect in _useCachingFetch_
+  - This would make it so updates received after url changes update the cache, but do not update the state, as we are already looking at another URL
+  - I'm running out of time so I won't leave it half done, but the idea would be to use a flag within the useEffect which determines if we update the state or just the cache, and then setting that flag to false when the URL changes or the component unmounts.
