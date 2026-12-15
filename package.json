@@ -9,7 +9,8 @@
     "build:client": "esbuild ./framework/client/index.js --bundle --minify --platform=browser --outfile=dist/client.js",
     "start": "npm run build && node dist/server.js",
     "dev": "nodemon --watch framework --watch src -e js,jsx,ts,tsx,css,html --exec \"npm start\"",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "typecheck": "tsc --noEmit"
   },
   "author": "",
   "license": "ISC",
@@ -19,7 +20,8 @@
     "@types/react-dom": "^18.3.0",
     "esbuild": "^0.21.3",
     "nodemon": "^3.1.14",
-    "prettier": "3.10.3"
+    "prettier": "3.10.3",
+    "typescript": "^5.9.3"
   },
   "dependencies": {
     "fastify": "^4.27.0",
