@@ -33,7 +33,7 @@ type UseCachingFetch = (url: string) => {
  *
  */
 export const useCachingFetch: UseCachingFetch = (url) => {
-  const [data, setData] = useState<unknown | null>(null);
+  const [data, setData] = useState<unknown | null>(cache[url]);
   const [isLoading, setIsLoading] = useState(!(url in cache));
   const [error, setError] = useState<Error | null>(null);
 
