@@ -8,6 +8,7 @@
     "build:server": "rm -rf dist && mkdir dist && cp ./framework/mock-server/mockServiceWorker.js dist/ && esbuild ./framework/server/index.js --bundle --minify --platform=node --outfile=dist/server.js",
     "build:client": "esbuild ./framework/client/index.js --bundle --minify --platform=browser --outfile=dist/client.js",
     "start": "npm run build && node dist/server.js",
+    "dev": "nodemon --watch framework --watch src -e js,jsx,ts,tsx,css,html --exec \"npm start\"",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "author": "",
